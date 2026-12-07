@@ -1,0 +1,23 @@
+profile: core_en
+languages: [en]
+class_order: [neutral, happy, sad, angry, fearful, disgust]
+drive_root: /content/drive/MyDrive/GPT_SER_PROJECT
+local_data_root: /content/ser_data
+local_cache_root: /content/ser_cache
+seeds: [42, 123, 2026]
+resume: true
+run_from_stage: '01'
+training_modes: [cnn, bilstm, wavlm_frozen, wavlm_partial, wavlm_full]
+limit: null
+epochs: 50
+patience: 7
+effective_batch: 32
+microbatch: 8
+wavlm_microbatch: 1
+head_lr: 0.001
+backbone_lr: 0.00001
+weight_decay: 0.01
+max_training_seconds: 28800
+augmentation: false
+backbone: microsoft/wavlm-large
+fallback_backbone: microsoft/wavlm-base-plus
