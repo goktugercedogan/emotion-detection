@@ -1,0 +1,64 @@
+{
+  "state": "awaiting_gpu_quota",
+  "executed_source_commit": "d432095fb31f90abcdc55f803e528f07c38b7985",
+  "profile": "core_en",
+  "records": {
+    "valid": 8441,
+    "train": 5936,
+    "validation": 1193,
+    "calibration": 498,
+    "test": 814
+  },
+  "completed_training_runs": [
+    {
+      "run_id": "cnn_seed42",
+      "epochs": 15,
+      "best_validation_uar": 0.376326024529316,
+      "test": "pending"
+    },
+    {
+      "run_id": "bilstm_seed42",
+      "epochs": 16,
+      "best_validation_uar": 0.5049097985061346,
+      "test": "pending"
+    },
+    {
+      "run_id": "wavlm_frozen_wavlm-large_seed42",
+      "epochs": 39,
+      "best_validation_uar": 0.7449192030480255,
+      "test": "pending"
+    },
+    {
+      "run_id": "cnn_seed123",
+      "epochs": 8,
+      "best_validation_uar": 0.32278396084931726,
+      "test": "pending"
+    }
+  ],
+  "current_run": "wavlm_partial_wavlm-large_seed42",
+  "fine_tuning_pilot": "passed; 2epochs, microbatch8, nonreentrant checkpointing, measured weight changes",
+  "pending": [
+    "partial/full training",
+    "bilstm_seed123 resume",
+    "wavlm_frozen_seed123",
+    "three seed2026 baseline runs",
+    "calibration and locked held-out tests",
+    "enhanced reports and portable export verification",
+    "local laptop GUI verification"
+  ],
+  "resume_url": "https://colab.research.google.com/drive/1mY1ftF37CkrSyCcsk59tdlIY0_mM44-h",
+  "remote_sync": "59 non-status source blobs verified at f67dea3cbe86b54089e353895e6d55dac6e6ab58; final status files verified separately",
+  "drafts": "Post-training code preserved separately from active training source; no final test or export completion claimed",
+  "last_verified_epoch": 12,
+  "best_partial_validation_uar": 0.6722743613083461,
+  "training_source_commit": "d432095fb31f90abcdc55f803e528f07c38b7985",
+  "postprocessing_state": "saved_and_queued_in_master; not yet executed",
+  "checks": "18 passed",
+  "partial_estimate": "Approximately45minutes\u20134hours GPU time; excludes quota wait and other models",
+  "observed_current_epoch": null,
+  "checkpoint_storage": "Immutable verified objects and append-only records; legacy mutable aliases retained and excluded where corrupt",
+  "resume_evidence": "Pilot epoch2 losses/metrics exactly matched the pre-recovery run; full training resumed epoch3 and executed epoch4 batches1 and101",
+  "verified_partial_checkpoint_sha256": "bfe78706e7b60b826a68cfbd69b509cb3d99cb736e86e51c138f3423caa3909d",
+  "native_master": "Saved cleaned serial resume source, no-op historical recovery cells and corrected finishing archive SHA; CPU guard executed and refused training",
+  "progress_report": "Generated from actual histories: Drive reports/progress with CSV JSON PNG SVG Markdown HTML"
+}
