@@ -1,3 +1,17 @@
+# Active resume — 8 December 2026
+
+State: restoring_and_resuming on actual Tesla T4, host ffd21dd10ede. The GPU allocation was verified in the user's connected Colab session. The original experiment source d432095fb31f90abcdc55f803e528f07c38b7985 and the last partial checkpoint (12 completed epochs, SHA256 bfe78706e7b60b826a68cfbd69b509cb3d99cb736e86e51c138f3423caa3909d) were restored. The confirmed retired host03270f313c2a lock was archived with byte readback before removal.
+
+Actual execution is in the already allocated runtime of [01_environment_and_repo.ipynb](https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB), appended cell2 running the same serial master orchestration. This avoids losing the only current GPU allocation. The canonical master remains saved at its original URL. New runtime audio/feature caches are rebuilding from frozen durable sources before epoch13. A launch is not a completed epoch.
+
+Colab displayed approximately2hours10minutes availability at allocation; this is an estimate, not a guaranteed lease. Passive30s resource sampling is active (PID2721); no keepalive or idle bypass is used. Post-training report/export/verification source is saved in appended cell3 and guarded against unfinished training.
+
+The seed42 CNN/BiLSTM/frozen runs and seed123 CNN remain completed. Partial/full, remaining repetitions, final calibration/test, report/export checks and local Mac GUI verification remain pending. The final test has not been consulted.
+
+Today's orchestration source is preserved in analysis/colab_resume_20261208.py and verified by exact readback from GitHub. Durable per-session evidence: Drive status/resume_session_20261208.json, the runtime stage ledger, checkpoint object/commit records and reports/resource_history.csv.
+
+## Historical quota checkpoint from 7 December
+
 # Actual checkpoint — 7 December 2026
 
 State: **awaiting_gpu_quota**. Colab refused GPU allocation because its usage limit was reached. The current runtime is CPU-only for audit, never training. Final test has not been consulted; selection is not locked.
