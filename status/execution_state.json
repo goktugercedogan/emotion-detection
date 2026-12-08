@@ -1,5 +1,5 @@
 {
-  "state": "resuming_partial_after_nine_baseline_runs",
+  "state": "paused_by_user",
   "executed_source_commit": "d432095fb31f90abcdc55f803e528f07c38b7985",
   "profile": "core_en",
   "records": {
@@ -77,7 +77,7 @@
   "resume_url": "https://colab.research.google.com/drive/1mY1ftF37CkrSyCcsk59tdlIY0_mM44-h",
   "remote_sync": "59 non-status source blobs verified at f67dea3cbe86b54089e353895e6d55dac6e6ab58; final status files verified separately",
   "drafts": "Post-training code preserved separately from active training source; no final test or export completion claimed",
-  "last_verified_epoch": 16,
+  "last_verified_epoch": 20,
   "best_partial_validation_uar": 0.6962323847914456,
   "training_source_commit": "d432095fb31f90abcdc55f803e528f07c38b7985",
   "postprocessing_state": "saved_and_queued_in_master; not yet executed",
@@ -86,16 +86,26 @@
   "observed_current_epoch": null,
   "checkpoint_storage": "Immutable verified objects and append-only records; legacy mutable aliases retained and excluded where corrupt",
   "resume_evidence": "Pilot epoch2 losses/metrics exactly matched the pre-recovery run; full training resumed epoch3 and executed epoch4 batches1 and101",
-  "verified_partial_checkpoint_sha256": "afdf1b9d977c3a24bb1006630ba7efaef77c0adbbea355622c0085fbf7ede085",
+  "verified_partial_checkpoint_sha256": "17f8bfae7f871ccc1fac91000fbfad5e72cff237cd59ba722d5bde14fa67d50a",
   "native_master": "Saved cleaned serial resume source, no-op historical recovery cells and corrected finishing archive SHA; CPU guard executed and refused training",
   "progress_report": "Generated from actual histories: Drive reports/progress with CSV JSON PNG SVG Markdown HTML",
   "resume_date": "2026-12-08",
   "runtime_gpu": "Tesla T4",
   "runtime_host": "ffd21dd10ede",
   "execution_notebook": "https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB",
-  "next_partial_epoch": 17,
+  "next_partial_epoch": 21,
   "audio_cache_state": "restored and verified under original run identity",
   "resource_sampler_pid": 2721,
   "scheduling": "Partial paused after verified epoch16/best checkpoint; finish declared shorter seed repetitions, then resume unchanged partial/full pipeline",
-  "intermediate_report": "Drive reports/progress/snapshot_20261208T064708Z; actual validation curves PNG/SVG and underlying histories; final test untouched"
+  "intermediate_report": "Drive reports/progress/snapshot_20261208T064708Z; actual validation curves PNG/SVG and underlying histories; final test untouched",
+  "user_pause_record": "status/user_pause_20261208_1796715516571624440.json",
+  "gpu_training_workers_stopped": true,
+  "run_lock_released": true,
+  "processed_waveform_cache_archive": {
+    "sha256": "b383b41ad684a39e90c0f733964631159c608e84814afff90fe3e84a3789626f",
+    "bytes": 1079664640,
+    "waveforms": 8441,
+    "restore_probe": "passed_on_all8441_files"
+  },
+  "pause_reason": "User needs to disconnect the internet; verified model, optimizer, scheduler, scaler, RNG, history and best checkpoint are durable."
 }
