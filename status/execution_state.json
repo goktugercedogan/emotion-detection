@@ -1,5 +1,5 @@
 {
-  "state": "training_declared_repetitions",
+  "state": "resuming_partial_after_nine_baseline_runs",
   "executed_source_commit": "d432095fb31f90abcdc55f803e528f07c38b7985",
   "profile": "core_en",
   "records": {
@@ -17,21 +17,21 @@
       "test": "pending"
     },
     {
-      "run_id": "bilstm_seed42",
-      "epochs": 16,
-      "best_validation_uar": 0.5049097985061346,
-      "test": "pending"
-    },
-    {
-      "run_id": "wavlm_frozen_wavlm-large_seed42",
-      "epochs": 39,
-      "best_validation_uar": 0.7449192030480255,
-      "test": "pending"
-    },
-    {
       "run_id": "cnn_seed123",
       "epochs": 8,
       "best_validation_uar": 0.32278396084931726,
+      "test": "pending"
+    },
+    {
+      "run_id": "cnn_seed2026",
+      "epochs": 9,
+      "best_validation_uar": 0.34309041755466096,
+      "test": "pending"
+    },
+    {
+      "run_id": "bilstm_seed42",
+      "epochs": 16,
+      "best_validation_uar": 0.5049097985061346,
       "test": "pending"
     },
     {
@@ -41,23 +41,33 @@
       "test": "pending"
     },
     {
+      "run_id": "bilstm_seed2026",
+      "epochs": 15,
+      "best_validation_uar": 0.49579593906800423,
+      "test": "pending"
+    },
+    {
+      "run_id": "wavlm_frozen_wavlm-large_seed42",
+      "epochs": 39,
+      "best_validation_uar": 0.7449192030480255,
+      "test": "pending"
+    },
+    {
       "run_id": "wavlm_frozen_wavlm-large_seed123",
       "epochs": 17,
       "best_validation_uar": 0.7297191899832814,
       "test": "pending"
     },
     {
-      "run_id": "cnn_seed2026",
-      "epochs": 9,
-      "best_validation_uar": 0.34309041755466096,
+      "run_id": "wavlm_frozen_wavlm-large_seed2026",
+      "epochs": 28,
+      "best_validation_uar": 0.7376657427378234,
       "test": "pending"
     }
   ],
-  "current_run": "bilstm_seed2026",
+  "current_run": "wavlm_partial_wavlm-large_seed42",
   "fine_tuning_pilot": "passed; 2epochs, microbatch8, nonreentrant checkpointing, measured weight changes",
   "pending": [
-    "bilstm_seed2026 completion",
-    "wavlm_frozen_seed2026",
     "partial resume epoch17 and conditional full feasibility/training",
     "remaining feasible fine-tuning repetitions",
     "calibration and locked held-out tests",
@@ -72,11 +82,11 @@
   "training_source_commit": "d432095fb31f90abcdc55f803e528f07c38b7985",
   "postprocessing_state": "saved_and_queued_in_master; not yet executed",
   "checks": "18 passed",
-  "partial_estimate": "Approximately45minutes\u20134hours GPU time; excludes quota wait and other models",
+  "partial_estimate": "About6.1minutes training/validation per epoch plus variable checkpoint I/O; seven unimproved epochs needed after the latest best. Overall ETA depends on quota and conditional full pilot.",
   "observed_current_epoch": null,
   "checkpoint_storage": "Immutable verified objects and append-only records; legacy mutable aliases retained and excluded where corrupt",
   "resume_evidence": "Pilot epoch2 losses/metrics exactly matched the pre-recovery run; full training resumed epoch3 and executed epoch4 batches1 and101",
-  "verified_partial_checkpoint_sha256": "bfe78706e7b60b826a68cfbd69b509cb3d99cb736e86e51c138f3423caa3909d",
+  "verified_partial_checkpoint_sha256": "afdf1b9d977c3a24bb1006630ba7efaef77c0adbbea355622c0085fbf7ede085",
   "native_master": "Saved cleaned serial resume source, no-op historical recovery cells and corrected finishing archive SHA; CPU guard executed and refused training",
   "progress_report": "Generated from actual histories: Drive reports/progress with CSV JSON PNG SVG Markdown HTML",
   "resume_date": "2026-12-08",
