@@ -1,5 +1,5 @@
 {
-  "state": "restoring_and_resuming",
+  "state": "training_declared_repetitions",
   "executed_source_commit": "d432095fb31f90abcdc55f803e528f07c38b7985",
   "profile": "core_en",
   "records": {
@@ -33,15 +33,33 @@
       "epochs": 8,
       "best_validation_uar": 0.32278396084931726,
       "test": "pending"
+    },
+    {
+      "run_id": "bilstm_seed123",
+      "epochs": 14,
+      "best_validation_uar": 0.509953091023808,
+      "test": "pending"
+    },
+    {
+      "run_id": "wavlm_frozen_wavlm-large_seed123",
+      "epochs": 17,
+      "best_validation_uar": 0.7297191899832814,
+      "test": "pending"
+    },
+    {
+      "run_id": "cnn_seed2026",
+      "epochs": 9,
+      "best_validation_uar": 0.34309041755466096,
+      "test": "pending"
     }
   ],
-  "current_run": "wavlm_partial_wavlm-large_seed42",
+  "current_run": "bilstm_seed2026",
   "fine_tuning_pilot": "passed; 2epochs, microbatch8, nonreentrant checkpointing, measured weight changes",
   "pending": [
-    "partial/full training",
-    "bilstm_seed123 resume",
-    "wavlm_frozen_seed123",
-    "three seed2026 baseline runs",
+    "bilstm_seed2026 completion",
+    "wavlm_frozen_seed2026",
+    "partial resume epoch17 and conditional full feasibility/training",
+    "remaining feasible fine-tuning repetitions",
     "calibration and locked held-out tests",
     "enhanced reports and portable export verification",
     "local laptop GUI verification"
@@ -49,8 +67,8 @@
   "resume_url": "https://colab.research.google.com/drive/1mY1ftF37CkrSyCcsk59tdlIY0_mM44-h",
   "remote_sync": "59 non-status source blobs verified at f67dea3cbe86b54089e353895e6d55dac6e6ab58; final status files verified separately",
   "drafts": "Post-training code preserved separately from active training source; no final test or export completion claimed",
-  "last_verified_epoch": 12,
-  "best_partial_validation_uar": 0.6722743613083461,
+  "last_verified_epoch": 16,
+  "best_partial_validation_uar": 0.6962323847914456,
   "training_source_commit": "d432095fb31f90abcdc55f803e528f07c38b7985",
   "postprocessing_state": "saved_and_queued_in_master; not yet executed",
   "checks": "18 passed",
@@ -65,7 +83,9 @@
   "runtime_gpu": "Tesla T4",
   "runtime_host": "ffd21dd10ede",
   "execution_notebook": "https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB",
-  "next_partial_epoch": 13,
-  "audio_cache_state": "rebuilding on new runtime",
-  "resource_sampler_pid": 2721
+  "next_partial_epoch": 17,
+  "audio_cache_state": "restored and verified under original run identity",
+  "resource_sampler_pid": 2721,
+  "scheduling": "Partial paused after verified epoch16/best checkpoint; finish declared shorter seed repetitions, then resume unchanged partial/full pipeline",
+  "intermediate_report": "Drive reports/progress/snapshot_20261208T064708Z; actual validation curves PNG/SVG and underlying histories; final test untouched"
 }
