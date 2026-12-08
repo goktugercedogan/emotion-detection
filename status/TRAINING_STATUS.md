@@ -1,3 +1,11 @@
+# Nine baseline training runs completed — 8 December 2026
+
+State: returning to partial fine-tuning from verified epoch16. All three seeds42/123/2026 for CNN, BiLSTM and frozen WavLM Large completed with real full-data histories, validation predictions and durable checkpoints. Detailed intermediate validation table: reports/VALIDATION_PROGRESS_20261208.md and its CSV. These are not final-test results.
+
+BiLSTM seed2026 completed15epochs (best UAR49.5796%); frozen WavLM seed2026 completed28epochs (best UAR73.7666%). The original serial pipeline resumes partial from epoch17, then the conditional full work and guarded final evaluation/report/export. Partial16best69.6232%, full feasibility/training, feasible fine-tuning repetitions, final calibration/test, portable reports/export and Mac GUI validation remain unfinished.
+
+## Earlier session history
+
 # Live checkpoint — 8 December 2026, after partial epoch16
 
 State: training_declared_repetitions. Seven baseline training runs are complete. Partial WavLM has16 verified full-data epochs and a new best validation UAR69.6232%; it is intentionally paused at its verified boundary while shorter declared seed repetitions finish on the single T4. The interrupted partial epoch17 will replay from the saved optimizer/scheduler/scaler/RNG state. No training settings or data splits changed.
