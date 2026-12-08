@@ -61,5 +61,8 @@ for num,name in [(0,'master_execution')]+list(enumerate(STAGES,1)):
         nbf.v4.new_code_cell(CONFIG),nbf.v4.new_markdown_cell('## Setup and source preservation'),nbf.v4.new_code_cell(BOOT),
         nbf.v4.new_markdown_cell('## Work and verification'),nbf.v4.new_code_cell(LOAD+execution),
         nbf.v4.new_code_cell("from IPython.display import display, Markdown\ndisplay(Markdown((Path(DRIVE_ROOT) / 'status/TRAINING_STATUS.md').read_text()))")]
+    if num==0:
+        master=Path('analysis/colab_verified_resume.py')
+        nb.cells=[nb.cells[0],nbf.v4.new_code_cell(master.read_text())]
     nbf.validate(nb);nbf.write(nb,root/f'{num:02d}_{name}.ipynb')
 print('Generated and validated nine notebooks')
