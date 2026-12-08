@@ -16,7 +16,21 @@ cfg=yaml.safe_load(Path('configs/english_colab/core_en.yaml').read_text())
 cfg.update(profile='core_en',seeds=[42,123,2026],resume=True,run_from_stage='01',training_modes=['cnn','bilstm','wavlm_frozen','wavlm_partial','wavlm_full'],drive_root=str(ROOT))
 pipeline=Pipeline(cfg)
 pipeline.run(list(GRAPH)[:7])
-subprocess.run([sys.executable,'-u',str(helper),'--root',str(ROOT),'--source',str(SOURCE)],cwd=SOURCE,env={**os.environ,'PYTHONPATH':str(SOURCE)},check=True)
+import signal
+worker=subprocess.Popen([sys.executable,'-u',str(helper),'--root',str(ROOT),'--source',str(SOURCE)],cwd=SOURCE,env={**os.environ,'PYTHONPATH':str(SOURCE)},start_new_session=True)
+try:
+    code=worker.wait()
+    if code: raise subprocess.CalledProcessError(code,worker.args)
+except BaseException:
+    if worker.poll() is None:
+        os.killpg(worker.pid,signal.SIGINT)
+        try: worker.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            os.killpg(worker.pid,signal.SIGTERM)
+            try: worker.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                os.killpg(worker.pid,signal.SIGKILL);worker.wait()
+    raise
 pipeline.run(['08'])
 
 # Runs after the active serial training/evaluation cell finishes.
