@@ -1,0 +1,10 @@
+model,seed,completed_epochs,best_selection_uar,state,independent_test
+cnn,42,15,0.376326024529316,completed,pending
+cnn,123,8,0.32278396084931726,completed,pending
+cnn,2026,9,0.34309041755466096,completed,pending
+bilstm,42,16,0.5049097985061346,completed,pending
+bilstm,123,14,0.509953091023808,completed,pending
+bilstm,2026,15,0.49579593906800423,completed,pending
+wavlm_frozen,42,39,0.7449192030480255,completed,pending
+wavlm_frozen,123,17,0.7297191899832814,completed,pending
+wavlm_frozen,2026,28,0.7376657427378234,completed,pending
