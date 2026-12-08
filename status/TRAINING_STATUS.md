@@ -1,3 +1,17 @@
+# Safe user-requested pause — 8 December 2026
+
+State: paused_by_user. All GPU training workers stopped and the coordinator lock was released. The latest partial checkpoint was rehashed and loaded successfully, including model, optimizer, scheduler, FP16 scaler, RNG, history and feature statistics.20 full partial epochs are durable; resume epoch21. Best validation UAR69.6232% remains at epoch16. Partial epoch21 was interrupted and will replay from the saved boundary. This is an intentional pause, not a training failure.
+
+Last checkpoint SHA256:17f8bfae7f871ccc1fac91000fbfad5e72cff237cd59ba722d5bde14fa67d50a. Immutable Drive pause record:status/user_pause_20261208_1796715516571624440.json; human-readable status/USER_PAUSE.md. The best model was also independently hashed successfully.
+
+All nine CNN/BiLSTM/frozen WavLM baseline runs are complete. Intermediate validation results remain in reports/VALIDATION_PROGRESS_20261208.md. Partial/full completion, remaining feasible fine-tuning repetitions, calibration/final test, final portable reports/export and Mac GUI verification remain pending. Final test was not consulted.
+
+All8441 processed WAVs were saved in an immutable1079664640-byte archive on Drive and restored into a separate fresh local directory; every file passed verification against the frozen manifest and per-file hashes. Archive SHA256:b383b41ad684a39e90c0f733964631159c608e84814afff90fe3e84a3789626f. Restore helper SHA256:a4886a9b239158bc5abe31ace0bfa40a381ab982091d58d55d5dc72e41b07d91 (Drive status/extra_scripts/processed_waveform_checkpoint_a4886a9b.py). This can shorten preparation on the next runtime. Six integrity/recovery negative-control tests passed.
+
+Next session: allocate T4, mount Drive, restore the recorded training source d432095fb31f90abcdc55f803e528f07c38b7985, optionally run the verified processed waveform restore helper, then resume the original unchanged core_en experiment with RESUME=True. Native execution notebook:https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB. Canonical master remains saved. Do not run the finished baseline-only helper again unnecessarily; the pipeline verifies and skips completed models.
+
+## Earlier session history
+
 # Nine baseline training runs completed — 8 December 2026
 
 State: returning to partial fine-tuning from verified epoch16. All three seeds42/123/2026 for CNN, BiLSTM and frozen WavLM Large completed with real full-data histories, validation predictions and durable checkpoints. Detailed intermediate validation table: reports/VALIDATION_PROGRESS_20261208.md and its CSV. These are not final-test results.
