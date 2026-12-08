@@ -1,5 +1,5 @@
 {
-  "state": "awaiting_gpu_quota",
+  "state": "restoring_and_resuming",
   "executed_source_commit": "d432095fb31f90abcdc55f803e528f07c38b7985",
   "profile": "core_en",
   "records": {
@@ -60,5 +60,12 @@
   "resume_evidence": "Pilot epoch2 losses/metrics exactly matched the pre-recovery run; full training resumed epoch3 and executed epoch4 batches1 and101",
   "verified_partial_checkpoint_sha256": "bfe78706e7b60b826a68cfbd69b509cb3d99cb736e86e51c138f3423caa3909d",
   "native_master": "Saved cleaned serial resume source, no-op historical recovery cells and corrected finishing archive SHA; CPU guard executed and refused training",
-  "progress_report": "Generated from actual histories: Drive reports/progress with CSV JSON PNG SVG Markdown HTML"
+  "progress_report": "Generated from actual histories: Drive reports/progress with CSV JSON PNG SVG Markdown HTML",
+  "resume_date": "2026-12-08",
+  "runtime_gpu": "Tesla T4",
+  "runtime_host": "ffd21dd10ede",
+  "execution_notebook": "https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB",
+  "next_partial_epoch": 13,
+  "audio_cache_state": "rebuilding on new runtime",
+  "resource_sampler_pid": 2721
 }
