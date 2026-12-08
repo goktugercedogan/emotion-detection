@@ -1,3 +1,15 @@
+# Partial training completed; full pilot active — 8 December 2026
+
+Partial WavLM Large seed42 completed23 full-data epochs at2026-12-08T20:28:11Z (23:28TRT), stopped by the declared patience7 rule. Best selection-validation UAR69.6232%, macro-F1 68.4673%, at epoch16. The saved best checkpoint is fc5765e3382c7f3b57fe8b6d10164d438fc1f6e711988b531cd685bc92d4fe6b; final last checkpoint3427c08784287822a57cf1f29eca928e049ec73d8faec1990878a5a703d6ffa4,1469990023bytes. Validation predictions and completed.json are durable. Ten actual full-data runs are now complete: nine baselines plus this partial seed42. Final test is untouched.
+
+Corrected nonreentrant full Large pilot is running on the same actual T4/host5702807c8702. Epoch1 passed durable checkpoint validation,20.18seconds computation,6335248896bytes peak CUDA allocation,315983327 trainable parameters, no AMP overflow. Epoch2 is executing/checkpointing. This is a96-training-example feasibility run, not full-data model completion. Large checkpoint serialization/copy/readback takes minutes and dominates this pilot; full-data duration remains an estimate until measured.
+
+Drive write/read probe passed; all8441 cached processed WAVs restored and individually verified. Current execution notebook cell6: https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB. Cell7 is saved as a controlled continuation to run feasible declared fine-tuning seeds123/2026 before stage08 selection/test, followed by the existing guarded reporting, offline export, OOD and QA. It has not started. Active experiment source remains d432095fb31f90abcdc55f803e528f07c38b7985; model/data/config identities are unchanged. A process test of the actual continuation block passed: interrupting its parent stopped both helper and child and released the helper lock.
+
+Remaining: full-data full training; feasible fine-tuning repetitions; calibration and locked final tests; final reports and portable export/offline verification; local Mac GUI verification. Colab displayed about1h30m allocation around23:30TRT, not guaranteed. All73 tracked files matched GitHub blobs at677f4e4062fb952c8f04d086c3b3ca2e05aa6676 before this update.
+
+## Earlier session history
+
 # Active evening GPU resume — 8 December 2026
 
 State: training. Fresh actual Tesla T4, host5702807c8702. Drive mount and write/read probe passed. All8441 processed WAVs restored from the verified immutable archive with per-file checks. The recorded source d432095fb31f90abcdc55f803e528f07c38b7985 and epoch20 checkpoint were verified before resuming. The first epoch21 loss exactly matched the morning interrupted run.
