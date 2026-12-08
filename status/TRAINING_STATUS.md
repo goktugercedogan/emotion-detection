@@ -1,3 +1,17 @@
+# Full Large epoch2 verified; epoch3 running — 9 December 2026
+
+Full-data WavLM Large seed42 has2 verified epochs. Latest/best selection-validation UAR64.6127%, macro-F1 62.7644%, accuracy63.7049%; not final-test results. Epoch2 computation/validation took961.73seconds (16.03minutes), peak CUDA6335527424bytes,3 total safely skipped AMP overflow updates. Its verified-best interval from epoch1 was1551seconds (25.85minutes), including checkpoint I/O and bookkeeping. Training remains in progress; no full-mode completion is claimed.
+
+Verified last SHA256:cdae1ccf336e0b6074ee39cd494fddee57693e1078cc4a2739a33560e54e2d59, at2026-12-08T21:36:05Z (00:36TRT on9December). Best SHA256:6d7f8d4354c62c8a4845a9e7f8ec4a536f5aaaa8cd7af1c97a032d0d0b8d81cd, at2026-12-08T21:41:16Z (00:41TRT). Immutable Drive journal:status/full_epoch2_verified_1796766212428881662.json. The next verified resume epoch is3. The live process already executed epoch3 batches; an interrupted partial epoch must replay from the saved boundary.
+
+Colab now warns that daily free resources are nearly exhausted and runtimes will terminate soon. The GPU was still active at the latest observation. No reset or replacement training was launched. Ten full-data runs are completed:9 CNN/BiLSTM/frozen runs and partial Large seed42 (23epochs, best UAR69.6232%). Current full Large training, feasible fine-tuning repetitions, calibration/final tests, complete export/offline verification and Mac GUI checks remain unfinished. Final selection is unlocked and final test untouched.
+
+Actual current execution remains cell7 of https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB on host5702807c8702; sampler PID15908. Canonical master0 is saved with verified cache restore, original-source pin and predeclared repetitions before testing. Scientific implementation remains d432095fb31f90abcdc55f803e528f07c38b7985. All74 files matched remote dceb0ce8722f6e4e81b1d7c6cb6fc9083c343c9b before this update.
+
+A new validation-only progress report with PNG/SVG, raw per-run histories, CSV/JSON and Markdown was generated at reports/progress/snapshot_20261208T213546Z. Actual saved Drive folder: https://drive.google.com/drive/u/0/folders/1nZE1WH-MATHMEmkt360IKOJl4iSoGkYq . Its chart was opened and visually verified. Epoch2 was logged while checkpointing; its checkpoint has since been verified. Drive had86.84GB/400GB used, so storage was not blocked. Project folder: https://drive.google.com/drive/u/0/folders/14PpnjplFmXEF7KFieQ1mjMol7SEDXPfv .
+
+## Earlier session history
+
 # Full Large epoch1 verified; epoch2 running — 9 December 2026
 
 Actual full-data WavLM Large seed42 has one completed epoch with both last/best checkpoint records verified. Validation UAR59.0452%, macro-F1 57.7632%, validation accuracy58.1727%; this is first-epoch model-selection validation, not a final-test result. The training forward/backward/validation portion took952.65seconds (15.9minutes). Checkpoint serialization, Drive transfer, hash and load verification add several minutes and are excluded from that CSV seconds column.315983327 parameters are trainable; peak CUDA allocation6335517184bytes. Two transient AMP overflows skipped unsafe updates and reduced the FP16 scale to16384; training continued.
