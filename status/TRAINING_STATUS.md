@@ -1,3 +1,25 @@
+# Live checkpoint — 8 December 2026, after partial epoch16
+
+State: training_declared_repetitions. Seven baseline training runs are complete. Partial WavLM has16 verified full-data epochs and a new best validation UAR69.6232%; it is intentionally paused at its verified boundary while shorter declared seed repetitions finish on the single T4. The interrupted partial epoch17 will replay from the saved optimizer/scheduler/scaler/RNG state. No training settings or data splits changed.
+
+| Completed run | Epochs | Best validation UAR |
+|---|---:|---:|
+| CNN seed42 |15|37.63%|
+| BiLSTM seed42 |16|50.49%|
+| Frozen WavLM Large seed42 |39|74.49%|
+| CNN seed123 |8|32.28%|
+| BiLSTM seed123 |14|51.00%|
+| Frozen WavLM Large seed123 |17|72.97%|
+| CNN seed2026 |9|34.31%|
+
+BiLSTM seed2026 is training; frozen WavLM seed2026 is next. The serial coordinator then restores the original partial/full pipeline and guarded finishing/report/export checks. Partial/full completion, feasible fine-tuning repetitions, calibration/final test, final reports, portable verification and Mac GUI verification remain. Final test has not been consulted.
+
+Actual execution: https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB (cell4). The planned scheduling pause is documented in Drive status/scheduling_decision_20261208.json. Its expected KeyboardInterrupt in the previous cell is an intentional scheduling interruption, not checkpoint corruption or an OOM. New best/last object metadata and raw histories remain durable.
+
+An intermediate real-data report was generated on Drive reports/progress/snapshot_20261208T064708Z, with actual validation curves PNG/SVG, source histories, CSV/JSON and Markdown. These are intermediate validation results, not final-test performance.
+
+## Earlier restore and quota history
+
 # Active resume — 8 December 2026
 
 State: restoring_and_resuming on actual Tesla T4, host ffd21dd10ede. The GPU allocation was verified in the user's connected Colab session. The original experiment source d432095fb31f90abcdc55f803e528f07c38b7985 and the last partial checkpoint (12 completed epochs, SHA256 bfe78706e7b60b826a68cfbd69b509cb3d99cb736e86e51c138f3423caa3909d) were restored. The confirmed retired host03270f313c2a lock was archived with byte readback before removal.
