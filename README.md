@@ -73,8 +73,18 @@ preserved. A checksum-and-manifest-scoped compatibility record can authorize
 storage-only source changes while preserving original checkpoint bytes and
 training source metadata.
 
-## Current resource checkpoint — 7 December 2026
+## Current checkpoint — 8 December 2026
 
-The actual master is [open in Colab](https://colab.research.google.com/drive/1mY1ftF37CkrSyCcsk59tdlIY0_mM44-h). See [NOTEBOOK_INDEX.md](NOTEBOOK_INDEX.md) for all nine native notebooks. Colab GPU quota currently prevents more training; checkpoints are preserved. Partial WavLM has12 verified completed epochs (best selection UAR67.23%); frozen WavLM seed42 completed39epochs (74.49%). These are validation scores; final test/calibration and export are still pending.
+All nine baseline runs completed: CNN, BiLSTM and frozen WavLM Large with seeds42/123/2026. Actual intermediate validation results are in [reports/VALIDATION_PROGRESS_20261208.md](reports/VALIDATION_PROGRESS_20261208.md), with underlying CSV. These are not independent test results.
 
-The cleaned master checks for a T4 before doing any training. It restores the recorded Drive source bundle and explicitly archives only the retired runtime lock confirmed by the resource audit. Use RESUME=True with the original core_en config; partial training resumes at epoch13. Never run old recovery snippets from historical output logs. The source commits in the training bundle are original experiment history; GitHub web import commits have a separate lineage.
+| Baseline | Three-seed selection-validation UAR (mean ± sample SD) |
+|---|---:|
+| CNN |34.74% ± 2.70 percentage points|
+| BiLSTM |50.36% ± 0.72 percentage points|
+| Frozen WavLM Large |73.74% ± 0.76 percentage points|
+
+Partial WavLM Large has16 verified epochs, best validation UAR69.6232%. It was paused at its saved boundary to finish the shorter repetitions and resumed at epoch17. The first resumed batch loss exactly matched its interrupted counterpart. The original training source/config, optimizer, scheduler, scaler and RNG were preserved. Full fine-tuning, feasible fine-tuning repetitions, calibration/final test, complete portable reports/export and local Mac GUI validation remain unfinished.
+
+The actual active T4 execution is in appended cell4 of [01_environment_and_repo.ipynb](https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB), reusing the GPU runtime the user allocated there. The [canonical master](https://colab.research.google.com/drive/1mY1ftF37CkrSyCcsk59tdlIY0_mM44-h) and [all nine native notebooks](NOTEBOOK_INDEX.md) remain saved. Do not launch a second GPU job. The active coordinator finishes declared seed repetitions, resumes the original fine-tuning pipeline, then attempts guarded final reporting/export checks.
+
+Original experiment source:d432095fb31f90abcdc55f803e528f07c38b7985, preserved in Drive environment/source.bundle. Web-import commits on this branch have a separate history. Supplementary actual runtime/package evidence is saved on Drive environment/resume_20261208_ffd21dd10ede. Interrupted epochs replay from the last verified checkpoint. Quota availability and completion time are not guaranteed.
