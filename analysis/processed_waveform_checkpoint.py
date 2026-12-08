@@ -150,11 +150,21 @@ def restore(root, cache):
     sha, names = expectations(root)
     saved = json.loads(descriptor_path(root, sha).read_text())
     archive = root/saved['archive']
-    if archive.stat().st_size != saved['bytes'] or digest(archive) != saved['sha256']:
+    if archive.stat().st_size != saved['bytes']:
         raise ValueError('Persistent archive integrity mismatch')
-    cache.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='.ser_restore_', dir=cache) as temp:
-        meta = inspect_archive(archive, sha, names, temp)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    if shutil.disk_usage(cache.parent).free < 2*saved['bytes']+1024**3:
+        raise OSError('Insufficient local archive and extraction staging space')
+    with tempfile.TemporaryDirectory(prefix='.ser_restore_', dir=cache.parent) as temp:
+        # Stream the single Drive object locally before seeking through thousands
+        # of members; individual remote range reads would waste the next GPU lease.
+        local_archive = Path(temp)/'processed_waveforms.tar'
+        with archive.open('rb') as source, local_archive.open('xb') as dest:
+            shutil.copyfileobj(source, dest, 1 << 20)
+        if local_archive.stat().st_size != saved['bytes'] or digest(local_archive) != saved['sha256']:
+            raise ValueError('Persistent archive integrity mismatch')
+        extracted = Path(temp)/'extracted'
+        meta = inspect_archive(local_archive, sha, names, extracted)
         # Verify all existing targets before moving any staged file.
         for name in names:
             target = cache/name
@@ -162,9 +172,9 @@ def restore(root, cache):
                 raise ValueError('Preserve unexpected existing cache file: '+str(target))
         for name in names:
             target = cache/name
-            target.parent.mkdir(exist_ok=True)
+            target.parent.mkdir(parents=True, exist_ok=True)
             if not target.exists():
-                os.rename(Path(temp)/name, target)
+                os.rename(extracted/name, target)
     return {'restored_verified_waveforms': len(names), 'manifest_sha256': sha,
             'preprocessing_version': VERSION, 'archive_sha256': saved['sha256']}
 
