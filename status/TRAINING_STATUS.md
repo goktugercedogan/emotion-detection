@@ -1,3 +1,15 @@
+# Active evening GPU resume — 8 December 2026
+
+State: training. Fresh actual Tesla T4, host5702807c8702. Drive mount and write/read probe passed. All8441 processed WAVs restored from the verified immutable archive with per-file checks. The recorded source d432095fb31f90abcdc55f803e528f07c38b7985 and epoch20 checkpoint were verified before resuming. The first epoch21 loss exactly matched the morning interrupted run.
+
+Epoch21 completed and its immutable checkpoint was verified at2026-12-08T20:12:20Z (23:12 TRT): aa08ac3695d5c82c7301f3d096c9a55ee7b509ee254eb2b63e6333f02562e55b,1469989447bytes. Validation UAR66.5075%; best remains69.6232% at epoch16. Epoch22 is executing. The mutable progress.json may lag; immutable checkpoint records are authoritative. All nine baseline runs remain complete; final test is untouched.
+
+Execution notebook: https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB, appended cell6. Resume orchestration is preserved in analysis/colab_evening_resume_20261208.py. The original serial pipeline proceeds through partial/full work, then guarded evaluation/report/export. Feasible fine-tuning repetitions and Mac GUI verification remain separately unfinished. Passive real-resource sampling runs every30seconds; no idle bypass. Colab displayed an estimated1h40m of remaining allocation around23:11TRT, not a guarantee.
+
+Exact source preservation audit: all70 tracked repository files matched GitHub blobs at5a086e11729e8194df427cc3f385b0745c650615 before this status update. The active training commit remains the earlier recorded source. No final result or export pass is claimed.
+
+## Earlier session history
+
 # Safe user-requested pause — 8 December 2026
 
 State: paused_by_user. All GPU training workers stopped and the coordinator lock was released. The latest partial checkpoint was rehashed and loaded successfully, including model, optimizer, scheduler, FP16 scaler, RNG, history and feature statistics.20 full partial epochs are durable; resume epoch21. Best validation UAR69.6232% remains at epoch16. Partial epoch21 was interrupted and will replay from the saved boundary. This is an intentional pause, not a training failure.
