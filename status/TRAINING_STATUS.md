@@ -1,3 +1,13 @@
+# Resumed full Large from verified epoch3 — 10 December 2026
+
+The user reconnected a Tesla T4 Colab runtime (`c5ade0592dcc`) and mounted the project Drive. The previous quota-terminated runtime (`5702807c8702`, PID387) was independently observed with no active session. Its stale execution lock was copied and read back at `status/retired_quota_lock_1796853194345873429.json` before removal. The new single coordinator lock records host `c5ade0592dcc`, PID1266, source `d432095fb31f90abcdc55f803e528f07c38b7985`. Drive write/read probe passed; the verified waveform cache was restored. The recorded source and all nine notebooks were read back. Actual training is running in cell10 of [the active Colab notebook](https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB).
+
+Full-data WavLM Large seed42 has **three complete, durable epochs**. Epoch3 selection-validation UAR was **67.4353%**, macro-F1 **65.6928%**, accuracy **66.6387%**. Both epoch3 immutable checkpoint records have the expected source/identity and 3,792,436,192-byte objects: last SHA256 `1ca48caa80064c06d7903ec4a0f4cdc1cd594cf2c293445e64c6857e25255fd8`, best SHA256 `9aaebab6851052f5288827351e6e311fdba6a2ecfdb79c4fdbcac787be47c772`. The training loader reported `Resumed ... from epoch 3`; epoch4 first minibatch loss **0.6073274612426758**, exactly matching the cut-off run. Epoch4 is ongoing, not yet a durable epoch. GPU observed at about 6.3GB allocated. The final held-out test remains untouched.
+
+The serial cell runs stage07, feasible partial/full seeds123 and2026, stage08 calibration/final test, then guarded reports/export/OOD/QA when prior stages complete. The ten completed full-data runs remain intact. Colab quota can end the runtime; only finished checkpoint commits count as completed epochs. No precise overnight completion guarantee is possible.
+
+## Earlier session history
+
 # Full Large epoch2 verified; epoch3 running — 9 December 2026
 
 Full-data WavLM Large seed42 has2 verified epochs. Latest/best selection-validation UAR64.6127%, macro-F1 62.7644%, accuracy63.7049%; not final-test results. Epoch2 computation/validation took961.73seconds (16.03minutes), peak CUDA6335527424bytes,3 total safely skipped AMP overflow updates. Its verified-best interval from epoch1 was1551seconds (25.85minutes), including checkpoint I/O and bookkeeping. Training remains in progress; no full-mode completion is claimed.
