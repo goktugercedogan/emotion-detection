@@ -1,3 +1,27 @@
+# GPU quota interruption after full Large epoch 11 — 11 December 2026
+
+The T4 runtime `4ad7cdd16719` disconnected at its maximum duration. The immediate reconnection attempt reported a Colab GPU usage limit. A new CPU runtime mounted the same Drive and independently read the full-data WavLM Large seed42 history: epoch 10 validation UAR 72.2918%, macro-F1 71.4477%; epoch 11 validation UAR **72.7530%**, macro-F1 **71.5317%**, accuracy 72.0034%. These are selection-validation results, not held-out test scores.
+
+Epoch 11's immutable `last` record references SHA256 `db6b8bf975fbe6176f30e6be15bc9b70ef3a196d6ba137d00ba4da8fb947eb9e`, 3,792,438,624 bytes, zero-based checkpoint epoch 10, source `d432095fb31f90abcdc55f803e528f07c38b7985`. Its object size and full SHA256 were independently verified again on the CPU runtime. The interruption occurred after `last` committed and before the improved `best` record was written. Because history showed epoch11 UAR above epoch10, the verified epoch11 object was registered as an immutable `best_000011_...json` record and read back. The convenience `best.latest.json` and `progress.json` were updated and read back; progress now states `awaiting_gpu_quota`, epoch 11. The ended host lock was copied/read back to `status/retired_quota_lock_20261210T230833Z.json` and removed. Resume at epoch 12 with unchanged source/config when a GPU is allocated. Stage 07's other feasible fine-tuning repetitions and stage 08 final selection/test, reports/export/OOD/QA remain pending.
+
+## Earlier session history
+
+# New T4 resume and browser monitoring interruption — 11 December 2026
+
+The user allocated a new Tesla T4 runtime on host `4ad7cdd16719`. Drive mounted and write/read verification passed. The previous host `c5ade0592dcc` lock was archived with readback at `status/retired_quota_lock_1796936657372172484.json` before removal. Immutable full Large seed42 checkpoint metadata showed seven completed epochs, latest last SHA256 `209880fcaf181b092dea4b3b5b0bebbe5c8c7b9e61810779693386763e83a3af`, 3,792,437,408 bytes, and best epoch4 SHA256 `e9bc6ee0ecc8032a315071d23e51deac4264f2e9e812548590c0d087b94d7278`. The verified resume driver restored the source/cache and reported `Resumed ... from epoch 7` before the first real epoch8 batch.
+
+Epoch8 completed with selection-validation UAR70.4060%, macro-F1 69.1377%. Epoch9 completed with a new best UAR71.0600%, macro-F1 69.7618%. Epoch10 was running at minibatch1801/2968 at last observation. The unchanged orchestration cell13 remains intended to continue, then run the fine-tuning repetitions and stage08/finalization. Browser access then returned `Browser access requires the originating browser context`; no interrupt was sent. Later epochs and final-test status require fresh independent observation. These values are validation scores, not held-out test results.
+
+## Earlier session history
+
+# Overnight execution; browser monitoring interrupted — 10 December 2026
+
+The actual T4 Colab cell10 remained running on host `c5ade0592dcc`. Full-data WavLM Large seed42 completed epochs4,5,6 with durable Drive checkpoint commits and started epoch7. Epoch4 selection-validation UAR69.3599%, macro-F1 68.0049% (new best); epoch5 UAR67.0793%, epoch6 UAR68.3126%. The epoch4 `last`/`best` immutable commits were directly read, 3,792,436,512bytes each, SHA256 `31495c7782ce21b904b136fe3d15479c286357eb169ad2d6479bb79ac003085e` and `e9bc6ee0ecc8032a315071d23e51deac4264f2e9e812548590c0d087b94d7278`. Epoch5 `last` was directly read: SHA256 `b1ee13d7ddc1c0e5c924d758f0a668b1794552d6ce3378dfd2eac040c4a2ef5c`, 3,792,436,832bytes. Epoch6 printed its metrics only after its verified checkpoint write and epoch7 started; its SHA was not separately copied to this human log. These are validation, not final-test metrics.
+
+Last live observation of epoch7 was minibatch2301/2968. Immediately afterward browser access returned `Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again.` No training interruption was sent; the already running Colab cell is intended to continue serially as long as the user's runtime stays connected and quota permits. Anything after this observation must be independently checked from Drive/Colab before claiming completed epochs or final results. The latest independently observed durable boundary is epoch6; final held-out test remained untouched at that observation.
+
+## Earlier session history
+
 # Resumed full Large from verified epoch3 — 10 December 2026
 
 The user reconnected a Tesla T4 Colab runtime (`c5ade0592dcc`) and mounted the project Drive. The previous quota-terminated runtime (`5702807c8702`, PID387) was independently observed with no active session. Its stale execution lock was copied and read back at `status/retired_quota_lock_1796853194345873429.json` before removal. The new single coordinator lock records host `c5ade0592dcc`, PID1266, source `d432095fb31f90abcdc55f803e528f07c38b7985`. Drive write/read probe passed; the verified waveform cache was restored. The recorded source and all nine notebooks were read back. Actual training is running in cell10 of [the active Colab notebook](https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB).
