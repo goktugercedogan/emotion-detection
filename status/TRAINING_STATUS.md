@@ -1,3 +1,21 @@
+# Application training, test and offline inference complete — 19 December 2026
+
+Full WavLM Large seed123 completed23 epochs with early stopping; Drive completed.json and application_training_complete.json were directly read. Best validation UAR0.7384295571816496, macro-F1 0.7314721805119301. All twelve approved full-data runs are complete. Full2026 and Partial123/2026 are omitted by the user-approved application scope, before consulting final test data.
+
+Selection is locked to wavlm_frozen_wavlm-large_seed42 by validation UAR0.7449192030480255. Its814 held-out test examples measured accuracy0.8206388206388207, UAR0.8217690232642748 and macro-F1 0.8236929305398678. Full-set figures include rejected examples. Test coverage0.9176904176904177; accepted accuracy0.8540829986613119. Calibration temperature1.3386471457277793 and threshold0.4839439392089844 were fitted on the separate calibration split.
+
+Stage08 completed; all12 comparator evaluations and detailed reports are saved. Offline CPU FP32 verification passed with12 original validation recordings, full socket connections forbidden, maximum probability tolerance0.05 and identical argmax required. Median7.6413s,95th percentile15.8188s on Colab CPU. Fixed probe audio was restored from saved original archives and SHA256-checked against the frozen manifest. OOD/final package audits are running; local Mac GUI verification is not yet claimed complete. Active host60d5f87cf09c, T4, mounted Drive. Dataset API403 was avoided by reusing the exact hash-verified frozen manifest and restored waveforms. The same cell13 continues serially after evaluation.
+
+## Earlier session history
+
+# T4 resume through full Large epoch 15 — 12 December 2026
+
+The user supplied a connected Tesla T4 runtime on host `cc5124205022`. The same Colab execution notebook mounted Drive, verified a write/read probe, restored the recorded source and waveform cache, and resumed `wavlm_full_wavlm-large_seed42` from zero-based epoch 11. Real epoch12 batch1/2968 ran on T4. The serial cell13 remains the active orchestration; no stop signal was sent.
+
+Epoch12 completed: validation UAR **70.4527%**, macro-F1 **69.1339%**. Epoch13 completed: UAR **71.2797%**, macro-F1 **70.3015%**. Epoch14 completed: UAR **71.7113%**, macro-F1 **70.7391%**. Epoch15 completed: UAR **70.7456%**, macro-F1 **69.7288%**. Each epoch printed its metrics after the durable checkpoint step and the next epoch began. The best remains epoch11 UAR **72.7530%**; four consecutive epochs failed to improve it, against patience seven. Last observed epoch16 progress was batch1301/2968; no later epoch completion was independently verified. Chrome extension access then failed; the Colab cell was not interrupted. Verify live runtime, Drive records and any later result before claiming additional progress. The held-out test remained untouched at the last observation.
+
+## Earlier session history
+
 # GPU quota interruption after full Large epoch 11 — 11 December 2026
 
 The T4 runtime `4ad7cdd16719` disconnected at its maximum duration. The immediate reconnection attempt reported a Colab GPU usage limit. A new CPU runtime mounted the same Drive and independently read the full-data WavLM Large seed42 history: epoch 10 validation UAR 72.2918%, macro-F1 71.4477%; epoch 11 validation UAR **72.7530%**, macro-F1 **71.5317%**, accuracy 72.0034%. These are selection-validation results, not held-out test scores.
