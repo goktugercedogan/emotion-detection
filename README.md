@@ -38,14 +38,13 @@ An interrupted partial epoch is replayed from the previous verified checkpoint.
 Do not edit config/source halfway through a run; changes invalidate compatibility.
 A stale lock is never silently discarded: first verify the prior runtime stopped.
 
-## Local GUI after a real export exists
+## Use the application
 
-Install a compatible CPU torch/torchaudio pair and `requirements-colab.txt` in
-a local environment. Install official ffmpeg for browser microphone WebM decoding.
-Then `python -m ser.serve --bundle /absolute/path/to/export --reports /absolute/path/to/reports`.
-The server listens only on `http://127.0.0.1:8765` and does not retain uploads.
-WavLM inference may download the pinned backbone until offline assets are
-packaged and tested. No offline-ready claim is made in advance.
+The selected model passed offline CPU FP32 verification with12 original validation recordings and network connections forbidden. Download the latest `*_application_*.zip` from the user's private [Drive model folder](https://drive.google.com/drive/u/0/folders/1qtIb1kzGKunAgVu-jjzVCq_us3Bg8mLj). Earlier ZIPs are retained as audit history; use the application archive identified in `status/ARTIFACT_INDEX.md`.
+
+Extract the complete ZIP, install Python3.11–3.13 (3.12 recommended), then open `BASLAT_MAC.command` or run `bash BASLAT_MAC.command` from the extracted folder. Open `http://127.0.0.1:8765` after the server starts. Initial dependency installation needs internet; subsequent inference uses the included backbone and VAD assets. Read `KULLANIM_TR.md` in the package.
+
+Upload a clean3–8 second English WAV/FLAC/OGG recording and click **Analiz et**. Browser microphone recording additionally needs microphone permission and may need local ffmpeg to decode WebM. The app does not retain uploads. Offline verification was on Colab CPU, not the MacBook: median7.64 seconds and95th percentile15.82 seconds on the12 fixed probes. Mac startup and microphone checks remain explicitly pending.
 
 ## Status and remaining verification
 
@@ -73,20 +72,14 @@ preserved. A checksum-and-manifest-scoped compatibility record can authorize
 storage-only source changes while preserving original checkpoint bytes and
 training source metadata.
 
-## Current checkpoint — 8 December 2026
+## Current application scope — 19 December 2026
 
-All nine baseline runs completed: CNN, BiLSTM and frozen WavLM Large with seeds42/123/2026. Actual intermediate validation results are in [reports/VALIDATION_PROGRESS_20261208.md](reports/VALIDATION_PROGRESS_20261208.md), with underlying CSV. These are not independent test results.
+The user approved delivery of a working English speech emotion model rather than completing every fine-tuning repetition. Full seed2026 and Partial seeds123/2026 are omitted. Twelve full-data runs are complete: nine CNN/BiLSTM/frozen baselines, Partial seed42, Full seed42 and Full seed123.
 
-| Baseline | Three-seed selection-validation UAR (mean ± sample SD) |
-|---|---:|
-| CNN |34.74% ± 2.70 percentage points|
-| BiLSTM |50.36% ± 0.72 percentage points|
-| Frozen WavLM Large |73.74% ± 0.76 percentage points|
+Full seed123 completed23 epochs with early stopping, best selection-validation UAR73.84296%, macro-F1 73.14722%. No training epochs remain in the approved scope. Selection is locked on validation to **wavlm_frozen_wavlm-large_seed42** (UAR74.49192%). Its independent814-example test measured accuracy82.06388%, UAR82.17690% and macro-F1 82.36929%. These are acted English speech results; they do not guarantee the same accuracy on spontaneous recordings.
 
-Partial WavLM Large seed42 completed23 full-data epochs, best validation UAR69.6232% at epoch16. Ten full-data runs are complete overall. Full Large passed its two-epoch pilot with changed backbone weights and315983327 trainable parameters. Two real full-data epochs are durably verified: best validation UAR64.6127%, macro-F1 62.7644%. Epoch3 is running. The latest epoch took16.03minutes computation/validation; the observed interval between verified best checkpoints was25.85minutes including I/O. Colab has issued an imminent daily-free-resource ending warning. The final test has not been consulted.
+Calibration uses its own498 examples, temperature1.338647 and confidence threshold0.483944. Test coverage is91.76904%, with85.40830% accuracy among accepted examples; rejected examples remain included in the headline metrics. Speaker-cluster bootstrap UAR95% interval:74.21946%–88.74914% (11 held-out speakers).
 
-The active T4 execution is in cell7 of [01_environment_and_repo.ipynb](https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB). The current serial coordinator runs feasible fine-tuning seed repetitions before final selection/test. The canonical master was also updated with verified cache restoration and the same ordering. The [canonical master](https://colab.research.google.com/drive/1mY1ftF37CkrSyCcsk59tdlIY0_mM44-h) and [all nine native notebooks](NOTEBOOK_INDEX.md) remain saved. Run one coordinator at a time. Full training/repetitions, calibration/test, final portable reports/export and local Mac GUI verification remain unfinished.
+The serial coordinator in cell13 of [01_environment_and_repo.ipynb](https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB) completed all12 comparator test evaluations and detailed measured reports. Offline application verification passed on12 real recordings; final package audits are finishing. The [canonical master](https://colab.research.google.com/drive/1mY1ftF37CkrSyCcsk59tdlIY0_mM44-h) and [all nine native notebooks](NOTEBOOK_INDEX.md) are saved. Run one coordinator at a time. Portable offline verification and Mac GUI checks must pass before those completion claims are made.
 
-Original experiment source:d432095fb31f90abcdc55f803e528f07c38b7985, preserved in Drive environment/source.bundle. Web-import commits have a separate history. Current session evidence is in Drive environment/evening_20261208_5702807c8702. All8441 processed WAVs were restored from the verified archive with per-file checks. Interrupted epochs replay from the last verified checkpoint. Quota availability and completion time are not guaranteed.
-
-Current validation-only curves and CSV/JSON histories: [saved Drive progress report](https://drive.google.com/drive/u/0/folders/1nZE1WH-MATHMEmkt360IKOJl4iSoGkYq). These are intermediate results; final test and completion remain pending.
+Original training source:d432095fb31f90abcdc55f803e528f07c38b7985, preserved in Drive environment/source.bundle. The application delivery driver, scope marker and checkpoint storage optimization are separately preserved under Drive status/. The frozen manifest contains8441 valid English examples:5936 train,1193 selection,498 calibration and814 test. Dataset API reacquisition is bypassed only after checking the manifest hash and restored waveforms.
