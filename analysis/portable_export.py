@@ -9,6 +9,40 @@ from ser.util import read,write,digest,stamp
 from ser import CLASSES
 
 
+def restore_verification_audio(root, df, source_root):
+    """Restore only the fixed validation probes, verifying original file hashes."""
+    import tarfile, zipfile
+    root=Path(root);source_root=Path(source_root)
+    probes=pd.concat([df[(df.split=='validation')&(df.canonical_label==label)&(df.speech_s>=1.2)]
+        .sort_values('sample_id').sample(2,random_state=2026) for label in CLASSES])
+    missing={}
+    for row in probes.itertuples():
+        relative=Path(row.source_path)
+        assert not relative.is_absolute() and '..' not in relative.parts
+        path=source_root/relative
+        if path.exists():assert digest(path)==row.source_sha256, str(path)
+        else:missing[row.source_path]=row
+    crema={str(Path(k).relative_to('CREMA-D')):v for k,v in missing.items() if k.startswith('CREMA-D/')}
+    if crema:
+        with tarfile.open(root/'data_archives/CREMA-D-audiowav.tar.gz','r:gz') as archive:
+            for member in archive:
+                if member.name in crema:
+                    assert member.isfile()
+                    row=crema.pop(member.name);path=source_root/row.source_path;path.parent.mkdir(parents=True,exist_ok=True)
+                    with archive.extractfile(member) as src,path.open('xb') as dest:shutil.copyfileobj(src,dest)
+                    assert digest(path)==row.source_sha256, str(path)
+        assert not crema, 'Verification audio absent from CREMA-D archive'
+    ravdess={str(Path(k).relative_to('RAVDESS')):v for k,v in missing.items() if k.startswith('RAVDESS/')}
+    if ravdess:
+        with zipfile.ZipFile(root/'data_archives/Audio_Speech_Actors_01-24.zip') as archive:
+            for name,row in ravdess.items():
+                path=source_root/row.source_path;path.parent.mkdir(parents=True,exist_ok=True)
+                with archive.open(name) as src,path.open('xb') as dest:shutil.copyfileobj(src,dest)
+                assert digest(path)==row.source_sha256, str(path)
+    assert all((source_root/row.source_path).exists() and digest(source_root/row.source_path)==row.source_sha256 for row in probes.itertuples())
+    print('VERIFICATION_ORIGINAL_AUDIO_HASHED',len(probes),flush=True)
+
+
 def package(root):
     root=Path(root);winner=read(root/'status/selection_lock.json')['winner'];original=root/'exports'/winner
     assert (original/'model.pt').exists()
@@ -55,12 +89,14 @@ def verify(root,target):
         app=create_app(target,target/'reports',target/'backbone' if (target/'backbone').exists() else None);client=app.test_client()
         assert client.get('/').status_code==200 and client.get('/api/model').status_code==200 and client.get('/results/').status_code==200
         winner=read(root/'status/selection_lock.json')['winner'];df=pd.read_csv(root/'manifests/english_v1/manifest.csv');run=root/'runs'/winner
+        source_root=Path(read(run/'config.json')['local_data_root'])
+        restore_verification_audio(root,df,source_root)
         with np.load(run/'validation_predictions.npz') as z:stored={str(s):v for s,v in zip(z['ids'],z['logits'])}
         calibration=read(run/'calibration.json');rows=[]
         for label in CLASSES:
             candidates=df[(df.split=='validation')&(df.canonical_label==label)&(df.speech_s>=1.2)].sort_values('sample_id').sample(2,random_state=2026)
             for row in candidates.itertuples():
-                wav=Path(row.source_path);assert wav.exists(),str(wav)
+                wav=source_root/row.source_path;assert wav.exists(),str(wav)
                 raw=wav.read_bytes();t=time.monotonic();response=client.post('/api/analyze',data={'audio':(io.BytesIO(raw),'sample.wav')},content_type='multipart/form-data');elapsed=time.monotonic()-t
                 assert response.status_code==200,(row.sample_id,response.json)
                 actual=np.array([response.json['probabilities'][c] for c in CLASSES]);expected=torch.softmax(torch.tensor(stored[row.sample_id]/calibration['temperature']),0).numpy()
