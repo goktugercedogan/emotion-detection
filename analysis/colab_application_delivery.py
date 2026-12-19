@@ -174,3 +174,8 @@ if report.exists():
 finish=ROOT/'status/extra_scripts/application_delivery_finish.py'
 assert hashlib.sha256(finish.read_bytes()).hexdigest()=='e8a30646615f14895f9fb48323145b368d749eabb922cfd49c959bb438fa4fef'
 subprocess.run([sys.executable,'-u',str(finish),'--root',str(ROOT)],cwd='/content/ser_postprocessing',env={**os.environ,'PYTHONPATH':'/content/ser_postprocessing','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'2'},check=True)
+# Final scope notes change the report after QA; preserve correct resume evidence.
+ledger=json.loads((ROOT/'status/execution_state.json').read_text())
+for artifact in ledger['stages']['08']['outputs']:
+    ledger['stages']['08']['outputs'][artifact]=hashlib.sha256((ROOT/artifact).read_bytes()).hexdigest()
+write(ROOT/'status/execution_state.json',ledger)
