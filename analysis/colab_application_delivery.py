@@ -124,6 +124,15 @@ work = Path('/content/ser_postprocessing'); work.mkdir(exist_ok=True)
 with zipfile.ZipFile(archive) as z:
     assert all((work/name).resolve().is_relative_to(work.resolve()) for name in z.namelist())
     z.extractall(work)
+# Export verification uses original audio paths relative to the saved data root.
+# Preserve the pinned archive; apply this separately audited post-training fix.
+patched=ROOT/'status/extra_scripts/portable_export.py'
+assert hashlib.sha256(patched.read_bytes()).hexdigest()=='5a9ef61454482489a844d4da71a2011ec960e70108b1ac116d0d7f785dff78db'
+target=work/'analysis/portable_export.py'
+original=target.read_bytes()
+(ROOT/'status/extra_scripts/portable_export_original.py').write_bytes(original)
+target.write_bytes(patched.read_bytes())
+write(ROOT/'status/portable_export_path_fix.json',{'original_sha256':hashlib.sha256(original).hexdigest(),'updated_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'reason':'Resolve frozen relative audio paths and restore only hash-verified original validation probes'})
 subprocess.run([sys.executable,'-u','-m','analysis.post_training','--root',str(ROOT)],cwd=work,env={**os.environ,'PYTHONPATH':str(work),'OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'2'},check=True)
 from IPython.display import display, Markdown, Image
 display(Markdown((ROOT/'reports/RESULTS_REPORT.md').read_text()))
@@ -161,3 +170,7 @@ print((ROOT/'status/ARTIFACT_INDEX.md').read_text())
 report=ROOT/"reports/RESULTS_REPORT.md"
 if report.exists():
     report.write_text(report.read_text()+"\n\n## User-approved application delivery scope\n\nFull seed123 was completed. Full seed2026 and Partial seeds123/2026 were omitted by user instruction before final testing. Seed statistics describe completed runs only.\n")
+
+finish=ROOT/'status/extra_scripts/application_delivery_finish.py'
+assert hashlib.sha256(finish.read_bytes()).hexdigest()=='e8a30646615f14895f9fb48323145b368d749eabb922cfd49c959bb438fa4fef'
+subprocess.run([sys.executable,'-u',str(finish),'--root',str(ROOT)],cwd='/content/ser_postprocessing',env={**os.environ,'PYTHONPATH':'/content/ser_postprocessing','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'2'},check=True)
