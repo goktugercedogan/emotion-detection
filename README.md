@@ -83,3 +83,21 @@ Calibration uses its own498 examples, temperature1.338647 and confidence thresho
 The serial coordinator in cell13 of [01_environment_and_repo.ipynb](https://colab.research.google.com/drive/15lvB4bPs_cHJSMcwBM6WnCOLWEbntIfB) completed all12 comparator test evaluations and detailed measured reports. Offline application verification passed on12 real recordings. OOD/report audits and the final application ZIP passed integrity checks. The Colab browser UI showed the selected model, handled missing input, and opened the measured report. Its temporary runtime subsequently disconnected after completion; the permanent model package is saved in Drive. The [canonical master](https://colab.research.google.com/drive/1mY1ftF37CkrSyCcsk59tdlIY0_mM44-h) and [all nine native notebooks](NOTEBOOK_INDEX.md) are saved. Run one coordinator at a time. Portable offline verification and Colab browser checks passed. Local Mac startup and microphone checks remain pending. No training epochs remain in the approved application scope.
 
 Original training source:d432095fb31f90abcdc55f803e528f07c38b7985, preserved in Drive environment/source.bundle. The application delivery driver, scope marker and checkpoint storage optimization are separately preserved under Drive status/. The frozen manifest contains8441 valid English examples:5936 train,1193 selection,498 calibration and814 test. Dataset API reacquisition is bypassed only after checking the manifest hash and restored waveforms.
+
+## Local application update - 20 December 2026
+
+The latest application source is on this project branch. It adds the Turkish upload/microphone interface, a plain emotion result instead of raw JSON, background initialization with readiness checks, startup warm-up, automatic Metal/MPS selection on supported Macs, CPU fallback and startup CPU-thread timing. Trained model weights, calibration, class order and complete-window aggregation are preserved. Mac latency and MPS numerical agreement have not been measured on the target laptop.
+
+The existing Drive model archive above contains the original application source. Apply the small source update from this repository after extracting that model archive:
+
+```bash
+python3 analysis/build_application_update.py --destination dist
+```
+
+Extract `dist/SER_UI_HIZ_GUNCELLEME.zip` on the Mac and open `GUNCELLE_MAC.command`. It locates the extracted model in Downloads, verifies its checksum, backs up application files, installs compatible inference dependencies, applies the source update and starts the local site. It does not download or replace model weights. The browser opens automatically at `http://127.0.0.1:8765`; wait for **Hazır** before analyzing. Keep its Terminal window open. Subsequent starts use the model folder's updated `BASLAT_MAC.command`.
+
+Torch and torchaudio are pinned to2.8.0, Transformers to4.57.3 and Silero VAD to6.2.0 in `packaging/app/requirements-inference.txt`. This preserves the TorchScript loader needed by the packaged VAD. Uploaded audio is temporary; the bounded RAM cache stores results only and cached replies are valid for15minutes. New-recording latency must be distinguished from a cache hit.
+
+Server, window aggregation, initialization, fallback and updater rollback checks: **13 passed**. JavaScript syntax, shell syntax and Python compilation checks passed. Automated browser execution was blocked by this executor's socket restrictions; desktop/mobile rendering and the physical Mac microphone are not claimed as verified. The trained model's measured held-out results remain unchanged; device-specific inference should be checked on the target Mac.
+
+The separately delivered team PDF is intentionally not included in this repository.

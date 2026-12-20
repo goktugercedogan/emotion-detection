@@ -1,3 +1,12 @@
+# 20 December 2026 - final local application source
+
+- Replaced the raw JSON display with a Turkish upload/microphone UI and emotion-only result.
+- Added background readiness, startup warm-up, automatic Metal/MPS and full-waveform CPU fallback, measured CPU thread selection, bounded result caching and inference timing logs.
+- Added a source-only Mac updater with exact payload/model checks, application-file backups, rollback and verified process targeting; no model weights are changed.
+- Pinned compatible inference dependencies, packaged web assets and retained the approved training source/model-selection protocol.
+- Added13 focused regression checks and refreshed final application documentation/state. Mac performance and automated browser limitations remain explicit.
+- Omitted the separately delivered team PDF and its report graphics as requested.
+
 # Repository provenance
 
 - 2026-12-06: inspected goktugercedogan/emotion-detection through Git clone and
